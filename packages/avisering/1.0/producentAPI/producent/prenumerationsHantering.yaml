@@ -226,8 +226,8 @@ components:
             Om parametern utelämnas ändras inte slutdatumet
           type: string
           format: date
-        kundhandelseTypAndrngar:
-          $ref: '../../common/schemas.yaml#/components/schemas/kundhandelseTypAndrngar'
+        kundhandelseTypAndringar:
+          $ref: '../../common/schemas.yaml#/components/schemas/kundhandelseTypAndringar'
         tagAndringar:
           $ref: '../../common/schemas.yaml#/components/schemas/tagAndringar'
       required:
