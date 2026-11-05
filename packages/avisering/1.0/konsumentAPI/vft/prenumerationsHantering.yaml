@@ -37,6 +37,14 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/konsumentUpplaggResponse'
+        "206":
+          description:
+            Prenumerationen upplagd, men kommunikationen med någon av de tillfrågade producenterna fungerade inte
+            Observera att det kan vara så att användaren/konsumenttjänsten inte var behörig på någonting av det man begärde att prenumerera på. Detta faktum indikeras i svaret men det blir ändå ett 200-svar
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/konsumentUpplaggResponse'
         "400":
           description:
             Skickas till exempel när man vill ändra till ett historiskt slutdatum eller när man försöker ställa frågor mot en producent man inte är konfigurerad för

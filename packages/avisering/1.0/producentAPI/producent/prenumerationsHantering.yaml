@@ -30,14 +30,6 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/producentUpplaggResponse'
-        "206":
-          description:
-            Prenumerationen upplagd, men kommunikationen med någon av de tillfrågade producenterna fungerade inte
-            Observera att det kan vara så att användaren/konsumenttjänsten inte var behörig på någonting av det man begärde att prenumerera på. Detta faktum indikeras i svaret men det blir ändå ett 200-svar
-          content:
-            application/json:
-              schema:
-                $ref: '#/components/schemas/producentUpplaggResponse'
         "400":
           description:
             Felaktig prenumeration, t ex att man begärt kundhändelsetyp eller tagg som inte finns
