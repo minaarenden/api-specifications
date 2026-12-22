@@ -12,6 +12,15 @@ servers:
           - "api.skatteverket.se"
           - "api.test.skatteverket.se"
         default: "api.skatteverket.se"
+security:
+  - oauth2.sysorg:
+      - formedlingfraga
+  - oauth2.sysorg-test:
+      - formedlingfraga
+  - oauth2.per:
+      - formedlingfraga
+  - oauth2.per-test:
+      - formedlingfraga
 paths:
   /upplagg:
     post:
@@ -276,5 +285,44 @@ components:
                 $ref: '../../common/schemas.yaml#/components/schemas/tagAndringar'
         producenter:
           $ref: '../../common/schemas.yaml#/components/schemas/producenterStatus'
-
+  securitySchemes:
+    oauth2.sysorg:
+      type: oauth2
+      description: >
+        Client Credential Grant - med client ID, client secret
+        och valfri organisationslegitimation eller client ID
+        och utpekad organisationslegitimation
+      flows:
+        clientCredentials:
+          tokenUrl: https://sysorgoauth2.skatteverket.se/oauth2/v1/sysorg/token
+          scopes:
+            formedlingfraga: Förmedlingsfråga
+    oauth2.sysorg-test:
+      type: oauth2
+      description: Testmiljö
+      flows:
+        clientCredentials:
+          tokenUrl: https://sysorgoauth2.test.skatteverket.se/oauth2/v1/sysorg/token
+          scopes:
+            formedlingfraga: Förmedlingsfråga
+    oauth2.per:
+      type: oauth2
+      description: >
+        Authorization Code Grant - med client ID, client secret och e-legitimation
+      flows:
+        authorizationCode:
+          tokenUrl: https://peroauth2.skatteverket.se/oauth2/v1/per/token
+          authorizationUrl: https://peroauth2.skatteverket.se/oauth2/v1/per/authorize
+          scopes:
+            formedlingfraga: Förmedlingsfråga
+    oauth2.per-test:
+      type: oauth2
+      description: >
+        Test - Authorization Code Grant - med client ID, client secret och e-legitimation
+      flows:
+        authorizationCode:
+          tokenUrl: https://peroauth2.test.skatteverket.se/oauth2/v1/per/token
+          authorizationUrl: https://peroauth2.test.skatteverket.se/oauth2/v1/per/authorize
+          scopes:
+            formedlingfraga: Förmedlingsfråga
   
