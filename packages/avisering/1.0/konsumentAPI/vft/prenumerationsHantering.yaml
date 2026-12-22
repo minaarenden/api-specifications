@@ -5,13 +5,14 @@ info:
     En beskrivning av API:et som Mina ärendens vidareförmedlingstjänst sätter upp mot konsumenter så att de kan hantera sina prenumerationer
   version: v1
 servers:
-  - url: https://{environment}:443/mina-arenden/kundhandelser/prenumerationer/v1
+  - url: https://{environment}/mina-arenden/kundhandelser/prenumerationer/v1
     variables:
       environment:
+        default: api.skatteverket.se
         enum:
-          - "api.skatteverket.se"
-          - "api.test.skatteverket.se"
-        default: "api.skatteverket.se"
+          - api.skatteverket.se
+          - api.test.skatteverket.se
+          - api-acc.test.skatteverket.se
 security:
   - oauth2.sysorg:
       - formedlingfraga
