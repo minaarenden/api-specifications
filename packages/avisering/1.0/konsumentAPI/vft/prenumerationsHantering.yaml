@@ -32,7 +32,10 @@ paths:
       description: Anropas av konsumenttjänsten när den vill lägga upp en prenumeration på kundhändelser
       parameters:
         - $ref: '../../common/parameters.yaml#/components/parameters/clientId'
+        - $ref: '../../common/parameters.yaml#/components/parameters/clientSecret'
         - $ref: '../../common/parameters.yaml#/components/parameters/requestId'
+        - $ref: '../../common/parameters.yaml#/components/parameters/skvCorrelationId'
+        - $ref: '../../common/parameters.yaml#/components/parameters/contentType'
       requestBody:
         content:
           application/json:
@@ -86,7 +89,10 @@ paths:
       description: Anropas av konsumenttjänsten när den vill ta bort en prenumeration på kundhändelser
       parameters:
         - $ref: '../../common/parameters.yaml#/components/parameters/clientId'
+        - $ref: '../../common/parameters.yaml#/components/parameters/clientSecret'
         - $ref: '../../common/parameters.yaml#/components/parameters/requestId'
+        - $ref: '../../common/parameters.yaml#/components/parameters/skvCorrelationId'
+        - $ref: '../../common/parameters.yaml#/components/parameters/contentType'
       requestBody:
         content:
           application/json:
@@ -116,7 +122,10 @@ paths:
       description: Anropas av konsumenttjänsten när den vill ändra en prenumeration på kundhändelser
       parameters:
         - $ref: '../../common/parameters.yaml#/components/parameters/clientId'
+        - $ref: '../../common/parameters.yaml#/components/parameters/clientSecret'
         - $ref: '../../common/parameters.yaml#/components/parameters/requestId'
+        - $ref: '../../common/parameters.yaml#/components/parameters/skvCorrelationId'
+        - $ref: '../../common/parameters.yaml#/components/parameters/contentType'
       requestBody:
         content:
           application/json:

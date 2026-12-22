@@ -25,7 +25,10 @@ paths:
         vid ett givet tillfälle får de delas upp på olika anrop. Dessutom finns en begränsning på max 10 parallella anrop.
       parameters:
         - $ref: '../../common/parameters.yaml#/components/parameters/clientId'
+        - $ref: '../../common/parameters.yaml#/components/parameters/clientSecret'
         - $ref: '../../common/parameters.yaml#/components/parameters/requestId'
+        - $ref: '../../common/parameters.yaml#/components/parameters/skvCorrelationId'
+        - $ref: '../../common/parameters.yaml#/components/parameters/contentType'
       requestBody:
         content:
           application/json:

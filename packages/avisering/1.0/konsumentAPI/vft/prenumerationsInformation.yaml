@@ -4,14 +4,15 @@ info:
   description:
     Denna interaktion används när en konsumenttjänst vill kontrollera sina prenumerationer hos VFT. Detta kan till exempel göras i felsökningssyfte.
   version: v1
-    - url: https://{environment}/mina-arenden/kundhandelser/prenumerationer/v1
-      variables:
-        environment:
-          default: api.skatteverket.se
-          enum:
-            - api.skatteverket.se
-            - api.test.skatteverket.se
-            - api-acc.test.skatteverket.se
+servers:
+  - url: https://{environment}/mina-arenden/kundhandelser/prenumerationer/v1
+    variables:
+      environment:
+        default: api.skatteverket.se
+        enum:
+          - api.skatteverket.se
+          - api.test.skatteverket.se
+          - api-acc.test.skatteverket.se
 paths:
   /lista:
     post:
@@ -24,7 +25,10 @@ paths:
         Listar prenumerationer. Frågan kan filtreras för en viss kund/ärende, och för en viss producent
       parameters:
         - $ref: '../../common/parameters.yaml#/components/parameters/clientId'
+        - $ref: '../../common/parameters.yaml#/components/parameters/clientSecret'
         - $ref: '../../common/parameters.yaml#/components/parameters/requestId'
+        - $ref: '../../common/parameters.yaml#/components/parameters/skvCorrelationId'
+        - $ref: '../../common/parameters.yaml#/components/parameters/contentType'
       requestBody:
         content:
           application/json:
@@ -54,7 +58,10 @@ paths:
         Hämtar detaljer för en prenumeration. Vidreförmedlingstjänsten skickar frågan vidare till relevant producent
       parameters:
         - $ref: '../../common/parameters.yaml#/components/parameters/clientId'
+        - $ref: '../../common/parameters.yaml#/components/parameters/clientSecret'
         - $ref: '../../common/parameters.yaml#/components/parameters/requestId'
+        - $ref: '../../common/parameters.yaml#/components/parameters/skvCorrelationId'
+        - $ref: '../../common/parameters.yaml#/components/parameters/contentType'
       requestBody:
         content:
           application/json:
