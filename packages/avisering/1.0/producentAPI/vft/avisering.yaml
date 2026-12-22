@@ -20,7 +20,7 @@ paths:
       operationId: aviseraProducent
       summary: Anropas från producenten när de vill skicka aviseringar
       description:
-        Producenten samlar ihop aviseringar och skickar de i klump genom anrop till denna endpoint. Fördröjningen mellan att en undhändelse uppstår
+        Producenten samlar ihop aviseringar och skickar de i klump genom anrop till denna endpoint. Fördröjningen mellan att en kundhändelse uppstår
         och att aviseringen av den inträffar får vara max 15 minuter. Storleken på varje anrop får vara max 2 megabyte, om det behövs flera aviseringar 
         vid ett givet tillfälle får de delas upp på olika anrop. Dessutom finns en begränsning på max 10 parallella anrop.
       parameters:
